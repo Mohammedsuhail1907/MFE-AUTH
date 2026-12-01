@@ -6,6 +6,12 @@ import { filter, takeUntil } from 'rxjs/operators';
 
 import { environment } from '../../../environment/environment';
 
+interface AuthLanguage {
+  code: string;
+  label: string;
+  enabled: boolean;
+}
+
 @Component({
   selector: 'auth-auth-layout-v2',
   standalone: false,
@@ -17,6 +23,20 @@ export class AuthLayoutV2Component implements OnInit, OnDestroy {
 
   googlePlayUrl = '';
   appStoreUrl = '';
+
+  // Language configuration
+  languageConfig = {
+    defaultLanguage: 'en',
+    languages: [
+      {
+        code: 'en',
+        label: 'English',
+        enabled: true
+      }
+    ] as AuthLanguage[]
+  };
+
+  selectedLanguage: AuthLanguage | undefined;
 
   private destroy$ = new Subject<void>();
 
@@ -33,6 +53,16 @@ export class AuthLayoutV2Component implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.googlePlayUrl = environment.environment?.GooglePlayUrl || '';
     this.appStoreUrl = environment.environment?.AppStoreUrl || '';
+
+    // Load the default enabled language from configuration
+    const enabledLanguages = this.languageConfig.languages.filter(
+      language => language.enabled
+    );
+
+    this.selectedLanguage =
+      enabledLanguages.find(
+        language => language.code === this.languageConfig.defaultLanguage
+      ) || enabledLanguages[0];
 
     this.updateStoreBadgeVisibility();
 

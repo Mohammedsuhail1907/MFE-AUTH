@@ -56,13 +56,31 @@
     <!-- Right login section -->
     <div class="auth-right-panel">
 
-        <div class="language-wrapper">
-        <span class="language-label" aria-label="Current language: English">
-            <i class="pi pi-globe" aria-hidden="true"></i>
-            <span>English</span>
-            <i class="pi pi-chevron-down"></i>
-        </span>
-    </div>
+        
+<div class="language-wrapper">
+  <span class="language-label">
+    <i class="pi pi-globe" aria-hidden="true"></i>
+
+    <span>{{ selectedLanguageLabel }}</span>
+
+    <i class="pi pi-chevron-down" aria-hidden="true"></i>
+  </span>
+
+  <select
+    class="language-select-overlay"
+    [value]="selectedLanguage"
+    (change)="switchLanguage($event)"
+    aria-label="Select language"
+  >
+    <option
+      *ngFor="let language of languages"
+      [value]="language.code"
+    >
+      {{ language.label }}
+    </option>
+  </select>
+</div>
+
 
         <div class="auth-container d-flex flex-column align-items-center">
 
@@ -74,8 +92,9 @@
                     <!-- Hfactor Client Logo -->
                     <div class="hfactor-client-logo">
                         <img
-                            [src]="'/images/hfactor-logo.png' | assetUrl"
-                            alt="Hfactor Logo"
+                            [src]="logoSrc | assetUrl"
+                            alt="Client Logo"
+                            (error)="onLogoError()"
                         />
                     </div>
 
@@ -222,16 +241,20 @@
 
                         </form>
 
-                        <!-- Single sign-on display -->
-                        <div class="login-divider">
-                            <span></span>
-                            <small>or</small>
-                            <span></span>
-                        </div>
+                      <ng-container *ngIf="isSsoEnabled">
+  <!-- SSO Divider -->
+  <div class="auth-v2-divider">
+    <span>or</span>
+  </div>
 
-                        <div class="sso-button" role="button" tabindex="0" (click)="openSsoLogin()" (keydown.enter)="openSsoLogin()">
-                            Continue with single sign-on
-                        </div>
+  <!-- SSO Login Button -->
+  <button
+    type="button"
+    class="sso-button"
+    (click)="openSsoLogin()">
+    Continue with single sign-on
+  </button>
+</ng-container>
 
                         <p class="admin-message text-center">
                             Need access? Contact your administrator.

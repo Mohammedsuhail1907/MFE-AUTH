@@ -15,6 +15,12 @@ import { AlertService } from '../../core/services/alert.service';
 import { SessionStorageService } from '../../core/services/session-storage.service';
 import { SessionKeys } from '../../core/enums/auth-enums';
 import { SERVER_ERRORS, VALIDATION_MESSAGES, UI_LABELS } from '../../core/constants/messages.constants';
+import { TranslateService } from '@ngx-translate/core';
+
+import {
+  LANGUAGE_CONFIG,
+  DEFAULT_LANGUAGE
+} from '../../core/constants/language.constants';
 
 declare const __webpack_public_path__: string;
 
@@ -67,7 +73,8 @@ export class AuthComponent implements OnInit {
   private authService: AuthenticationService,
   private fb: FormBuilder,
   private alertService: AlertService,
-  private sessionService: SessionStorageService
+  private sessionService: SessionStorageService,
+  private translate: TranslateService
 ) { }
 
   ngOnInit(): void {
@@ -106,14 +113,10 @@ export class AuthComponent implements OnInit {
     this.createLoginForm();
   }
 
-  private updateLogoSrc(): void {
-  console.log('Client Code:', this.clientCode);
+ private updateLogoSrc(): void {
+  const code = (this.clientCode || this.urlCode || '').trim().toLowerCase();
 
-  const code = this.clientCode || environment.environment.urlCode || '';
-
-  this.logoSrc = code
-    ? `/images/${code}-logo.png`
-    : '/assets/images/hfactor-logo.png';
+  this.logoSrc = this.clientLogoConfig[code] || this.defaultLogo;
 }
 
   onLogoError(): void {
@@ -293,4 +296,38 @@ export class AuthComponent implements OnInit {
       alert('Please enter a valid username.');
     }
   }
+  get isSsoEnabled(): boolean {
+  return Number(this._authenticationConfiguration?.AuthType) === 2;
+}
+private readonly clientLogoConfig: Record<string, string> = {
+  'qc': '/images/hfactor-logo.png'
+};
+
+private readonly defaultLogo = '/images/hfactor-logo.png';
+
+readonly languages = LANGUAGE_CONFIG;
+
+get selectedLanguage(): string {
+  return this.translate.currentLang || DEFAULT_LANGUAGE;
+}
+get selectedLanguageLabel(): string {
+  return this.languages.find(
+    language => language.code === this.selectedLanguage
+  )?.label || 'English';
+}
+
+switchLanguage(event: Event): void {
+  const selectedLang = (event.target as HTMLSelectElement).value;
+
+  const isSupported = this.languages.some(
+    language => language.code === selectedLang
+  );
+
+  if (!isSupported) {
+    return;
+  }
+
+  this.translate.use(selectedLang);
+  localStorage.setItem('app-language', selectedLang);
+}
 }
