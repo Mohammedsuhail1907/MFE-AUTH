@@ -336,12 +336,11 @@ export class ForgotPasswordComponent implements OnInit, AfterViewInit {
     this.isGetOtpLoading = true;
 
     const requestParams =
-      'companyId=' + this.companyId +
-      '&userType=' + encodeURIComponent(this.userType) +
-      '&userName=' + encodeURIComponent(this.enteredUsername) +
-      '&authConfigId=' + this.authConfigId +
-      '&clientCode=' + encodeURIComponent(this.clientCode || '') +
-      '&captchaToken=' + encodeURIComponent(this.captchaToken);
+  'companyId=' + this.companyId +
+  '&userType=' + encodeURIComponent(this.userType) +
+  '&userName=' + encodeURIComponent(this.enteredUsername) +
+  '&authConfigId=' + this.authConfigId +
+  '&clientCode=' + encodeURIComponent(this.clientCode || '');
 
     this.authService.getUserOTP(requestParams).subscribe({
       next: (data: any) => {

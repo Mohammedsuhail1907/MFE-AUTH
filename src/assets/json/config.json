@@ -1,11 +1,19 @@
 {
-    "SECURITY_BASE_URL": "https://cielhr.integrumapps.com/security.api/",
-    "API_BASE_URL": "https://cielhr.integrumapps.com/hrsuite.api/",
+    "SECURITY_BASE_URL": "https://stfdev.hfactor.app/security.api/",
+    "API_BASE_URL": "https://stfdev.hfactor.app/hrsuiteuat.api/",
     "HRDEV_API_URL": "https://stfdev.hfactor.app/hrdevapi/",
-    "OBJECTSTORAGE_BASE_URL": "https://cielhr.integrumapps.com/objectstorage.api/",
-    "Admin_BASE_URL": "https://cielhr.integrumapps.com/Admin.Api/api/",
-    "FINANCE_BASE_URL": "https://cielhr.integrumapps.com/hrsuite.api/",
+    "OBJECTSTORAGE_BASE_URL": "https://stfdev.hfactor.app/objectstorage.api/",
+    "Admin_BASE_URL": "https://stfdev.hfactor.app/Admin.Api/api/",
+    "FINANCE_BASE_URL": "https://stfdev.hfactor.app/hrsuite.api/",
+    "INTEGRATION_BASE_URL": "https://stfdev.hfactor.app/integrationapi/",
     "urlCode": "qc",
+    "Languages": [
+    {
+        "code": "en",
+        "label": "English"
+    }
+    ],
+    "DefaultLanguage": "en",
     "GooglePlayUrl": "https://play.google.com/store/apps/details?id=com.integrumsolutions.zeel&hl=en_IN",
     "AppStoreUrl": "https://apps.apple.com/in/app/hfactor/id6446683742",
     "ShowHelpLink": true,
