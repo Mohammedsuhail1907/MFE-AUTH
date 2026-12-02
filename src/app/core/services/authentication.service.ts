@@ -194,14 +194,32 @@ export class AuthenticationService {
 
   // HTTP GET
   getUserOTP(requestURL_params: any): Observable<any> {
-    const url =
-      environment.environment.SECURITY_BASE_URL +
-      api_endpoints.SECURITY_REQUESTOTP;
+    const baseUrl = environment.environment.SECURITY_BASE_URL.replace(/\/+$/, '');
+    const endpoint = api_endpoints.SECURITY_REQUESTOTP.replace(/^\/+/, '/');
+
+    const url = baseUrl + endpoint;
+
     return this._httpclient.get<any>(url + requestURL_params).pipe(
       map((res) => res),
       catchError(this.handlepostTokenError)
     );
   }
+
+//   requestOtpToResetPassword(payload: any): Observable<any> {
+//   const endpoint = api_endpoints.SECURITY_REQUESTOTP.replace(/\?$/, '');
+
+//   const url =
+//     environment.environment.SECURITY_BASE_URL + endpoint;
+
+//   return this._httpclient.post<any>(
+//     url,
+//     payload,
+//     this.httpOptions
+//   ).pipe(
+//     map(res => res),
+//     catchError(this.handlepostTokenError)
+//   );
+// }
 
   // HTTP POST
   validateOTP(data: any): Observable<any> {
